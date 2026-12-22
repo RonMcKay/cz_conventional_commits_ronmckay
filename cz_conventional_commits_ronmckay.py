@@ -16,7 +16,6 @@ def parse_scope(text):
 def parse_subject(text):
     if isinstance(text, str):
         text = text.strip(".").strip()
-        text = re.sub(r"([a-zA-Z])", lambda x: x.groups()[0].upper(), text, 1)
 
     return required_validator(text, msg="Subject is required.")
 
@@ -141,7 +140,7 @@ class RonMcKayConventionalCommits(BaseCommitizen):
                 "filter": parse_subject,
                 "message": (
                     "Write a short and imperative summary of the code changes: "
-                    "(starting upper case and no period)\n"
+                    "(no period at the end)\n"
                 ),
             },
             {
@@ -221,7 +220,7 @@ class RonMcKayConventionalCommits(BaseCommitizen):
             r"(?s)"  # To explictly make . match new line
             r"(build|ci|docs|feat|fix|perf|refactor|style|test|chore|revert|bump)"
             r"(\(\S+\))?!?:"  # scope
-            r"( [A-Z][^\n\r]+)"  # subject
+            r"( [A-Za-z][^\n\r]+)"  # subject
             r"((\n\n.*)|(\s*))?$"
         )
         return PATTERN
